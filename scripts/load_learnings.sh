@@ -18,7 +18,9 @@ fi
 echo "Memory store: $STORE_ID"
 
 ok=0; fail=0
-while IFS= read -r -d '' f; do
+# The file list is read on descriptor 3 and ant gets /dev/null as input:
+# ant treats piped input as a request body, which would swallow the list.
+while IFS= read -r -d '' f <&3; do
   rel="/${f#"$SEED"/}"
   if [ "$(wc -c < "$f")" -gt 100000 ]; then
     echo "SKIP  $rel (over 100 kB, split the file)"; fail=$((fail+1)); continue
@@ -26,12 +28,12 @@ while IFS= read -r -d '' f; do
   if ant beta:memory-stores:memories create \
        --memory-store-id "$STORE_ID" \
        --path "$rel" \
-       --content "$(cat "$f")" >/dev/null; then
+       --content "$(cat "$f")" </dev/null >/dev/null; then
     echo "OK    $rel"; ok=$((ok+1))
   else
     echo "FAIL  $rel (create does not overwrite: if it already exists, use memories update)"; fail=$((fail+1))
   fi
-done < <(find "$SEED" -type f -name '*.md' ! -name 'README.md' -print0 | sort -z)
+done 3< <(find "$SEED" -type f -name '*.md' ! -name 'README.md' -print0 | sort -z)
 
 echo "Loaded: $ok   Failed or skipped: $fail"
-ant beta:memory-stores:memories list --memory-store-id "$STORE_ID" --path-prefix "/"
+ant beta:memory-stores:memories list --memory-store-id "$STORE_ID" --path-prefix "/" --format yaml </dev/null
