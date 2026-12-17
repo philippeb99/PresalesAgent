@@ -1,0 +1,58 @@
+{
+  "crm_deal_id": null,
+  "requester": {
+    "name": "EXAMPLE Requester",
+    "email": "requester@example.com",
+    "role": "Channel sales",
+    "channel": "partner",
+    "partner_account_id": "EXAMPLE-PARTNER-ACCOUNT-ID"
+  },
+  "target": {
+    "company": "EXAMPLE Oilfield Services Co",
+    "website": "https://www.example.com",
+    "country": "MX",
+    "region": "Latin America",
+    "department": "Fleet and HSE",
+    "segment": "Fleet > Oil & Gas",
+    "audience": "Fleet",
+    "crm_account_id": null
+  },
+  "stakeholders": [
+    { "title": "HSE Director", "level": "director", "function": "safety", "primary": true },
+    { "title": "Fleet Manager", "level": "manager", "function": "operations" },
+    { "title": "Regional CFO", "level": "c_suite", "function": "finance" }
+  ],
+  "needs": [
+    { "type": "pain", "statement": "Several tracking vendors across countries; no single view of drivers and vehicles.", "source": "Discovery call (example)" },
+    { "type": "outcome", "statement": "Reduce high-risk driving events on remote routes.", "source": "Discovery call (example)" }
+  ],
+  "current_state": {
+    "incumbent": "Mixed regional providers",
+    "installed_hardware": "Mixed GPS trackers; some dash cams",
+    "fleet_or_portfolio_size": 500,
+    "systems_to_integrate": ["ERP"],
+    "competitors_known": []
+  },
+  "attachments": [
+    { "kind": "transcript", "ref": "EXAMPLE meeting transcript link", "language": "en" }
+  ],
+  "outputs": ["full_pipeline"],
+  "working_language": "en",
+  "final_languages": ["es"],
+  "issuer": { "type": "partner", "partner_account_id": "EXAMPLE-PARTNER-ACCOUNT-ID", "partner_name": "EXAMPLE Partner" },
+  "branding": "partner_cobrand",
+  "template_profile": null,
+  "commercial": {
+    "currency": "USD",
+    "price_list_type": "Partner",
+    "term_months": 36,
+    "billing_frequency": "Monthly",
+    "include_withholding_tax": null,
+    "end_customer_prices_ref": "EXAMPLE partner costing spreadsheet",
+    "target_budget_note": null
+  },
+  "recipient": { "name": null, "title": "HSE Director", "email": null, "crm_contact_id": null },
+  "deadline": null,
+  "priority": "normal",
+  "confidentiality": "nda"
+}

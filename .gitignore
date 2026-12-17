@@ -1,0 +1,25 @@
+# Secrets and local settings: never commit
+.env
+.env.*
+*.pem
+*.key
+secrets/
+vault_credentials/
+api/local.settings.json
+local.settings.json
+
+# Build and tool output
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+.python_packages/
+bin/
+obj/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.swp

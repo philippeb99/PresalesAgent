@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scopetechnology.com/schemas/presales/case_state.schema.json",
+  "title": "Presales case state",
+  "description": "state.json kept by presales-orchestrator in each case folder. Draft v0.1.",
+  "type": "object",
+  "required": ["case_id", "status", "stages", "gates"],
+  "properties": {
+    "case_id": { "type": "string" },
+    "status": { "enum": ["intake", "running", "waiting_gate", "waiting_answer", "delivered", "closed", "failed"] },
+    "session_ids": { "type": "array", "items": { "type": "string" } },
+    "plan": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 9 } },
+    "pass": { "enum": ["working", "final"] },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["stage", "skill", "status"],
+        "properties": {
+          "stage": { "type": "integer" },
+          "skill": { "type": "string" },
+          "skill_version": { "type": "string" },
+          "status": { "enum": ["pending", "running", "done", "skipped", "blocked"] },
+          "files": { "type": "array", "items": { "type": "string" } },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["gate", "status"],
+        "properties": {
+          "gate": { "enum": ["G1", "G2", "G3", "G4", "G5", "G6a", "G6b"] },
+          "status": { "enum": ["not_reached", "waiting", "approved", "rejected"] },
+          "approver": { "type": ["string", "null"] },
+          "decided_at": { "type": ["string", "null"], "format": "date-time" },
+          "comment": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "open_questions": { "type": "array", "items": { "type": "string" } },
+    "crm": {
+      "type": "object",
+      "properties": {
+        "deal_id": { "type": ["string", "null"] },
+        "quote_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "cost_usd": { "type": ["number", "null"] }
+  }
+}

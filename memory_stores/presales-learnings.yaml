@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=https://platform.claude.com/schemas/ant/beta/memory_store.json
+# Kind is inferred from the memory_stores/ directory. Apply from the repo root:
+#   ant apply memory_stores/presales-learnings.yaml
+name: presales-learnings
+description: Curated Scope presales learnings (wording and claims rules, solution packages, LATAM channel, proposal and pre-pitch method, messaging themes, regulatory hooks). Reference only; changes are approved by PB.

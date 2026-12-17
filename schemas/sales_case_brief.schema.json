@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scopetechnology.com/schemas/presales/sales_case_brief.schema.json",
+  "title": "Sales Case Brief",
+  "description": "Input to the Scope Presales Agent (POST /v1/cases). Draft v0.1, 17 Dec 2026.",
+  "type": "object",
+  "required": ["requester", "target", "stakeholders", "needs", "outputs"],
+  "additionalProperties": false,
+  "properties": {
+    "case_id": { "type": "string", "description": "Assigned by the API; omit on create.", "pattern": "^PSA-[0-9]{8}-[0-9]{3}$" },
+    "crm_deal_id": { "type": ["string", "null"], "description": "Zoho CRM Deal ID when one exists." },
+    "presales_ticket_id": { "type": ["string", "null"], "description": "Presales ticket reference if a ticketing system is used (open decision)." },
+    "requester": {
+      "type": "object",
+      "required": ["name", "email", "channel"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string" },
+        "channel": { "enum": ["scope_staff", "partner"] },
+        "partner_account_id": { "type": ["string", "null"], "description": "Zoho CRM Account ID of the partner when channel is partner." }
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": ["company", "country", "segment"],
+      "additionalProperties": false,
+      "properties": {
+        "company": { "type": "string" },
+        "website": { "type": ["string", "null"] },
+        "country": { "type": "string", "description": "ISO 3166-1 alpha-2 code.", "pattern": "^[A-Z]{2}$" },
+        "region": { "type": ["string", "null"] },
+        "department": { "type": ["string", "null"] },
+        "segment": { "type": "string", "description": "Playbook2 Vertical name or ID, for example 'Fleet > Oil & Gas' or 'VER-06'." },
+        "audience": { "enum": ["Fleet", "Insurer", "Leasing and Rental", "OEM", "Channel partner", null] },
+        "crm_account_id": { "type": ["string", "null"] }
+      }
+    },
+    "stakeholders": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["title", "level"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": ["string", "null"] },
+          "title": { "type": "string" },
+          "level": { "enum": ["c_suite", "director", "manager", "user"] },
+          "function": { "enum": ["finance", "operations", "safety", "it", "underwriting", "claims", "procurement", "sales", "other"] },
+          "primary": { "type": "boolean", "default": false },
+          "stance": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "needs": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Stated pains or desired outcomes, verbatim where possible.",
+      "items": {
+        "type": "object",
+        "required": ["type", "statement"],
+        "additionalProperties": false,
+        "properties": {
+          "type": { "enum": ["pain", "outcome"] },
+          "statement": { "type": "string" },
+          "source": { "type": ["string", "null"], "description": "Meeting, email, RFP clause." }
+        }
+      }
+    },
+    "current_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "incumbent": { "type": ["string", "null"] },
+        "installed_hardware": { "type": ["string", "null"] },
+        "fleet_or_portfolio_size": { "type": ["integer", "null"], "minimum": 0 },
+        "systems_to_integrate": { "type": "array", "items": { "type": "string" } },
+        "competitors_known": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "ref"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": { "enum": ["rfp", "spec", "transcript", "email", "prior_proposal", "other"] },
+          "ref": { "type": "string", "description": "SharePoint URL, file ID or uploaded file name." },
+          "language": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "full_pipeline = research_pack, requirements_matrix (when an RFP or spec is attached), solution_design, deck, proposal. Video is never included unless named.",
+      "items": { "enum": ["full_pipeline", "research_pack", "requirements_matrix", "solution_design", "deck", "proposal", "video"] }
+    },
+    "working_language": { "type": "string", "default": "en", "description": "Language for drafts and requester validation." },
+    "final_languages": {
+      "type": "array",
+      "items": { "enum": ["en", "es", "pt-BR", "fr"] },
+      "description": "Customer-facing languages. Defaults from target.country when omitted."
+    },
+    "issuer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["scope", "partner"], "default": "scope" },
+        "partner_account_id": { "type": ["string", "null"] },
+        "partner_name": { "type": ["string", "null"] }
+      }
+    },
+    "branding": { "enum": ["scope", "partner_cobrand", "client_cobrand"], "default": "scope" },
+    "template_profile": { "type": ["string", "null"], "description": "Resolved by Intake from the template registry; a requester may name one." },
+    "commercial": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "currency": { "enum": ["USD", "EUR", "BRL", "GBP", "ZAR", "MXN", "COP", null] },
+        "price_list_type": { "enum": ["Retail", "Partner", null] },
+        "term_months": { "type": ["integer", "null"], "minimum": 1 },
+        "billing_frequency": { "enum": ["Monthly", "Annual", null] },
+        "include_withholding_tax": { "type": ["boolean", "null"] },
+        "end_customer_prices_ref": { "type": ["string", "null"], "description": "Partner costing spreadsheet or partner-supplied end prices (partner-issued proposals)." },
+        "target_budget_note": { "type": ["string", "null"] }
+      }
+    },
+    "recipient": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": ["string", "null"] },
+        "title": { "type": ["string", "null"] },
+        "email": { "type": ["string", "null"] },
+        "crm_contact_id": { "type": ["string", "null"] }
+      }
+    },
+    "deadline": { "type": ["string", "null"], "format": "date" },
+    "priority": { "enum": ["normal", "high", null] },
+    "confidentiality": { "enum": ["internal", "nda", "restricted"], "default": "internal" }
+  }
+}

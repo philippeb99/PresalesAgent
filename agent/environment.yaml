@@ -1,0 +1,21 @@
+# Managed Agents cloud environment for the Scope Presales Agent. DRAFT (Phase 0).
+# Verify field names against https://platform.claude.com/docs/en/managed-agents/environments before `ant apply`.
+name: scope-presales-cloud
+networking:
+  mode: limited
+  allow_mcp_servers: true
+  allowed_hosts:
+    # Research needs the open web through web_search / web_fetch tools; these hosts are for sandbox commands.
+    - pypi.org
+    - files.pythonhosted.org
+    - registry.npmjs.org
+packages:
+  python:
+    - openpyxl
+    - python-docx
+    - python-pptx
+    - pypdf
+  node:
+    - docx
+    - pptxgenjs
+# Session budget (cost control) is set per session by the Presales API, not here.
