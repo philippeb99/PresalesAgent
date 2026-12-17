@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "origin": {
+    "base_url": "https://api.anthropic.com",
+    "organization_id": "97a83468-66e5-4ab3-a154-17a19e878163",
+    "workspace_id": "wrkspc_01TZag1MsBpmBtToXjkXn76X"
+  },
+  "resources": {
+    "./memory_stores/presales-learning.yaml": {
+      "kind": "memory_store",
+      "id": "memstore_01WXUJJKPi7ykyVB3zkzMnQ5",
+      "hash": "6ce1482e7ccfd67bf891216d0a6c74f5",
+      "stamp": "2026-12-17T15:36:31.633415Z"
+    },
+    "./vaults/scope-presales-pilot.yaml": {
+      "kind": "vault",
+      "id": "vlt_011Ci7LCWdntwkqnfRqVPBVA",
+      "hash": "9ecf2a93ba2b71675cbebc735d545d4f",
+      "stamp": "2026-12-17T12:54:07.981108Z"
+    }
+  }
+}

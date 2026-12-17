@@ -1,0 +1,3 @@
+# yaml-language-server: $schema=https://platform.claude.com/schemas/ant/beta/memory_store.json
+name: presales-learnings
+description: memory store repo for presales learnings
