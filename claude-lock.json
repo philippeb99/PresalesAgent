@@ -6,11 +6,17 @@
     "workspace_id": "wrkspc_01TZag1MsBpmBtToXjkXn76X"
   },
   "resources": {
-    "./memory_stores/presales-learning.yaml": {
+    "./agent/environment.yaml": {
+      "kind": "environment",
+      "id": "env_01NvDtvtsWEeqURwwrrtcUaF",
+      "hash": "30a72e232375cca4eacea8d9b2362af0",
+      "stamp": "2026-12-17T16:18:23.564780Z"
+    },
+    "./memory_stores/presales-learnings.yaml": {
       "kind": "memory_store",
-      "id": "memstore_01WXUJJKPi7ykyVB3zkzMnQ5",
-      "hash": "6ce1482e7ccfd67bf891216d0a6c74f5",
-      "stamp": "2026-12-17T15:36:31.633415Z"
+      "id": "memstore_013UyU23bvKHh6j5SBQpChu4",
+      "hash": "c9314d985f6da327cfeef35712d95553",
+      "stamp": "2026-12-17T16:08:39.590515Z"
     },
     "./vaults/scope-presales-pilot.yaml": {
       "kind": "vault",
