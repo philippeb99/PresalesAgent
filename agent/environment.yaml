@@ -19,8 +19,49 @@ config:
     allow_package_managers: true
     # Lets the sandbox reach the MCP servers declared on the agent (Zoho CRM, Playbook2, Meeting Scribe, Synthesia, Microsoft Graph).
     allow_mcp_servers: true
-    # OPEN DECISION (D12): with limited networking, allowed_hosts also limits the web_search and web_fetch tools.
-    # An empty list means prospect research gets no web results. Add the research sites here,
-    # or choose unrestricted networking for a separate research environment.
-    allowed_hosts: []
+    # D12 (PB, 17 Dec 2026): pilot uses limited networking with a reviewed list of research sites.
+    # allowed_hosts also limits the web_search and web_fetch tools: research only sees these hosts.
+    # Production is expected to move to a separate, open-network research environment.
+    # Rules: bare hostnames or wildcards; "*.x.com" matches subdomains but not "x.com" itself.
+    # Every host here is also reachable from the sandbox, so list read-only information sites only.
+    allowed_hosts:
+      # Scope and channel partners
+      - scopetechnology.com
+      - "*.scopetechnology.com"
+      - intcomex.com
+      - "*.intcomex.com"
+      # Pilot case targets: add the prospect's domains before each case, remove them at case close
+      - slb.com
+      - "*.slb.com"
+      # Company reference and filings
+      - "*.wikipedia.org"
+      - www.sec.gov
+      - efts.sec.gov
+      - find-and-update.company-information.service.gov.uk
+      - opencorporates.com
+      # Business news (LATAM, Europe, global)
+      - www.reuters.com
+      - www.bnamericas.com
+      - www.eleconomista.com.mx
+      - www.portafolio.co
+      - www.larepublica.co
+      - valor.globo.com
+      - www.infobae.com
+      - www.lesechos.fr
+      # Telematics and fleet industry
+      - www.berginsight.com
+      - www.ttnews.com
+      - www.fleetowner.com
+      - www.telematicswire.net
+      - www.gsma.com
+      # Government, regulators and statistics
+      - www.gob.mx
+      - www.inegi.org.mx
+      - www.gov.br
+      - www.ibge.gov.br
+      - www.mintransporte.gov.co
+      - www.dane.gov.co
+      - www.arcep.fr
+      - www.gov.uk
+      - www.gov.za
 # Session budget (cost control) is set per session by the Presales API, not here.
