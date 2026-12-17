@@ -1,25 +1,25 @@
 ---
 # Managed Agents agent definition, applied with `ant apply agent/agent.md`.
-# DRAFT (Phase 0). Server URLs marked <PHASE0> are filled once "Verify MCP access" is done.
+# DRAFT (Phase 0). Server URLs confirmed by PB 17 Dec 2026. Each URL must match its vault credential's mcp_server_url exactly.
+# SharePoint is handled by the Presales API adapter (files in, outputs out), not by an MCP server in the pilot.
+# Tool names in the configs below must match each server's tool list: verify on the first test session.
+# Never put a URL that contains a key in this file: it is committed to GitHub.
 # Credentials are never stored here: they live in Managed Agents vaults, passed at session creation.
 name: Scope Presales Agent
 model: claude-opus-5-5
 mcp_servers:
   - type: url
     name: zoho-crm
-    url: <PHASE0 Zoho CRM remote MCP URL>
+    url: https://claude-zohocrm.zohomcp.eu/mcp/message
   - type: url
     name: playbook2
-    url: <PHASE0 Zoho Creator remote MCP URL>
-  - type: url
-    name: microsoft-graph
-    url: <PHASE0 Graph MCP server hosted in the Presales API Function App>
+    url: <PHASE0 Zoho Creator MCP URL, OAuth mode, no key in the path>
   - type: url
     name: meeting-scribe
-    url: <PHASE0 Meeting Scribe MCP URL>
+    url: https://scribe.benoliels.com/api/mcp
   - type: url
     name: synthesia
-    url: <PHASE0 Synthesia MCP URL>
+    url: https://mcp.synthesia.io/mcp
 tools:
   - type: agent_toolset_20260401
   - type: mcp_toolset
@@ -66,11 +66,6 @@ tools:
       - name: ZohoCreator_getReports
         enabled: true
         permission_policy: {type: always_allow}
-  - type: mcp_toolset
-    mcp_server_name: microsoft-graph
-    default_config:
-      permission_policy:
-        type: always_ask
   - type: mcp_toolset
     mcp_server_name: meeting-scribe
     default_config:

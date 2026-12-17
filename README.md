@@ -18,6 +18,7 @@ Status: Phase 0 scaffold (drafts). Nothing here has been deployed.
 | `learnings/seed/` | Seed files for the `presales-learnings` memory store |
 | `memory_stores/presales-learnings.yaml` | Memory store definition, applied with `ant apply` |
 | `scripts/load_learnings.sh` | Loads reviewed `learnings/seed/` files into the memory store |
+| `scripts/mcp_vault_signin.py` | One-time OAuth sign-in per MCP server; stores the tokens straight in the vault (never printed or saved) |
 | `claude-lock.json` | Written by `ant apply` (resource IDs per file). Commit it; never edit by hand |
 | `evals/` | Golden cases and the scoring rubric |
 | `api/` | Azure Functions (Phase 1; one function per file) |
