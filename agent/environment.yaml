@@ -24,6 +24,7 @@ config:
     # Production is expected to move to a separate, open-network research environment.
     # Rules: bare hostnames or wildcards; "*.x.com" matches subdomains but not "x.com" itself.
     # Every host here is also reachable from the sandbox, so list read-only information sites only.
+    # The API refuses sites that block Claude. Removed for that reason (17 Dec 2026): reuters.com, lesechos.fr, valor.globo.com, eleconomista.com.mx.
     allowed_hosts:
       # Scope and channel partners
       - scopetechnology.com
@@ -40,14 +41,10 @@ config:
       - find-and-update.company-information.service.gov.uk
       - opencorporates.com
       # Business news (LATAM, Europe, global)
-      - www.reuters.com
       - www.bnamericas.com
-      - www.eleconomista.com.mx
       - www.portafolio.co
       - www.larepublica.co
-      - valor.globo.com
       - www.infobae.com
-      - www.lesechos.fr
       # Telematics and fleet industry
       - www.berginsight.com
       - www.ttnews.com
