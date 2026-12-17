@@ -17,7 +17,7 @@ config:
     type: limited
     # Required whenever packages are listed; opens the public package registries and code hosts.
     allow_package_managers: true
-    # Lets the sandbox reach the MCP servers declared on the agent (Zoho CRM, Playbook2, Meeting Scribe, Synthesia, Microsoft Graph).
+    # Lets the sandbox reach the MCP servers declared on the agent (Zoho CRM, Playbook2, Synthesia).
     allow_mcp_servers: true
     # D12 (PB, 17 Dec 2026): pilot uses limited networking with a reviewed list of research sites.
     # allowed_hosts also limits the web_search and web_fetch tools: research only sees these hosts.

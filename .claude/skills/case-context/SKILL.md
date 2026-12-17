@@ -1,6 +1,6 @@
 ---
 name: case-context
-description: Gathers what Scope already knows about a presales target from Zoho CRM, Meeting Scribe, Outlook and SharePoint, and writes a dated context file. Use in stage 1 of every presales case before research or design.
+description: Gathers what Scope already knows about a presales target from Zoho CRM, earlier case files and the learnings store, and writes a dated context file. Use in stage 1 of every presales case before research or design.
 ---
 
 # Case context (stage 1)
@@ -12,9 +12,8 @@ Start every case from what Scope already knows, so research and design do not re
 | Source | What to pull |
 | --- | --- |
 | Zoho CRM | Account (by name and website), Contacts, open and closed Deals with Stage, Amount, Closing_Date, Owner, `Hot_Action`, `Total_SW`, `Total_HW`; Notes (newest first); Quotes on those Deals (number, stage, currency, totals); Deployment_Plans and Agreements for the account |
-| Meeting Scribe | Meetings and transcripts mentioning the company or named stakeholders; summaries and action items |
-| Outlook (Microsoft 365) | Threads with the company's domain in the last 12 months: subject, date, participants, commitments made |
-| SharePoint | Earlier case folders and proposals for the account; RFP documents already filed |
+| Case files (SharePoint, supplied by the Presales API) | Earlier case folders and proposals for the account; RFP documents already filed |
+| Brief attachments | Meeting transcripts, notes or emails the requester attached: stated pains, outcomes, commitments |
 | Learnings store | Files under `/segments/` and `/countries/` matching the target; `/accounts/<client>.md` if present |
 
 ## Steps

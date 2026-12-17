@@ -9,7 +9,7 @@ description: Turns RFPs, specifications, emails and meeting transcripts into a n
 Make every customer requirement explicit, traceable and answered, so the solution design covers all of them and nothing is promised that Scope cannot deliver.
 
 ## Inputs
-- Attachments: RFP (pdf, docx, xlsx), specifications, emails, meeting transcripts (Meeting Scribe).
+- Attachments: RFP (pdf, docx, xlsx), specifications, emails, meeting transcripts attached by the requester.
 - `01_context/context.md`, `02_research/research.json` when present.
 - Playbook2 Features (with Module), Benefits, Supporting Materials.
 

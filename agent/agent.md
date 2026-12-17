@@ -2,6 +2,7 @@
 # Managed Agents agent definition, applied with `ant apply agent/agent.md`.
 # DRAFT (Phase 0). Server URLs confirmed by PB 17 Dec 2026. Each URL must match its vault credential's mcp_server_url exactly.
 # SharePoint is handled by the Presales API adapter (files in, outputs out), not by an MCP server in the pilot.
+# Meeting transcripts are not pulled by the agent: the requester attaches them to the Sales Case Brief.
 # Tool names in the configs below must match each server's tool list: verify on the first test session.
 # Never put a URL that contains a key in this file: it is committed to GitHub.
 # Credentials are never stored here: they live in Managed Agents vaults, passed at session creation.
@@ -14,9 +15,6 @@ mcp_servers:
   - type: url
     name: playbook2
     url: <PHASE0 Zoho Creator MCP URL, OAuth mode, no key in the path>
-  - type: url
-    name: meeting-scribe
-    url: https://scribe.benoliels.com/api/mcp
   - type: url
     name: synthesia
     url: https://mcp.synthesia.io/mcp
@@ -64,23 +62,6 @@ tools:
         enabled: true
         permission_policy: {type: always_allow}
       - name: ZohoCreator_getReports
-        enabled: true
-        permission_policy: {type: always_allow}
-  - type: mcp_toolset
-    mcp_server_name: meeting-scribe
-    default_config:
-      enabled: false
-    configs:
-      - name: search_meetings
-        enabled: true
-        permission_policy: {type: always_allow}
-      - name: get_meeting
-        enabled: true
-        permission_policy: {type: always_allow}
-      - name: get_transcript
-        enabled: true
-        permission_policy: {type: always_allow}
-      - name: list_actions
         enabled: true
         permission_policy: {type: always_allow}
   - type: mcp_toolset
