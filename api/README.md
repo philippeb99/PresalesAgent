@@ -13,6 +13,6 @@ One function per file. Endpoints from the approved design:
 | `list_artifacts.py` | GET /v1/cases/{id}/artifacts | Files, CRM Quote ID, video link |
 | `post_feedback.py` | POST /v1/cases/{id}/feedback | Outcome and final versions for case-close-and-learn |
 | `anthropic_webhook.py` | POST /internal/anthropic-webhook | Verify signature; on session.status_idled fetch the session and route questions or approvals; on budget_reached or terminated update the case |
-| `graph_mcp/` | Remote MCP server | Microsoft Graph tools for SharePoint and Outlook, used by the agent |
+| `sharepoint_sync.py` | Internal | Copies case input files from SharePoint into the session at start, and files the agent's outputs back to the case folder (Microsoft Graph, app registration). Replaces an MCP server for the pilot |
 
-Shared settings in Azure Key Vault: Anthropic API key, webhook signing key, Graph app registration, vault IDs. Sign-in: Microsoft Entra ID for staff; client credentials per partner (phase 3); function key for the Zoho button.
+Shared settings in Azure Key Vault: Anthropic API key, webhook signing key (`anthropic-webhook-signing-key`), Graph app registration for SharePoint, vault IDs. Sign-in: Microsoft Entra ID for staff; client credentials per partner (phase 3); function key for the Zoho button.
