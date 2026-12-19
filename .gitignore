@@ -26,3 +26,6 @@ desktop.ini
 
 # Phase 0 check output
 tool_check_output.txt
+
+# Local-only values that must never be committed (keyed MCP addresses)
+agent/.local/

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Blocks commits that contain a Zoho MCP address with its key.
+# Enable once per clone: git config core.hooksPath scripts/hooks
+if git diff --cached -U0 | grep -E '^\+' | grep -Eq 'zohomcp\.(eu|com)/mcp/[A-Za-z0-9]{12,}/message'; then
+  echo "Commit blocked: a Zoho MCP address with its key is staged. Remove it (keep it in agent/.local/)." >&2
+  exit 1
+fi
+exit 0

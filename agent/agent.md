@@ -12,10 +12,12 @@ mcp_servers:
   - type: url
     name: zoho-crm
     url: https://claude-zohocrm.zohomcp.eu/mcp/message
-# Not yet signed in to the vault, so left out of the agent until they are (an unmatched server cannot authenticate):
-#  - type: url
-#    name: playbook2
-#    url: <PHASE0 Zoho Creator MCP URL, OAuth mode, no key in the path>
+  # Zoho MCP addresses carry a key in the path, so the real address never enters git.
+  # scripts/apply_agent.sh puts it in from agent/.local/playbook2_url (git-ignored) for the apply only.
+  - type: url
+    name: playbook2
+    url: __PLAYBOOK2_MCP_URL__
+# Not yet signed in to the vault, so left out until it is (an unmatched server cannot authenticate):
 #  - type: url
 #    name: synthesia
 #    url: https://mcp.synthesia.io/mcp
@@ -112,12 +114,14 @@ tools:
         enabled: false
       - name: getBulkReadJobDetails
         enabled: false
-# Re-enable with their servers above:
-# - type: mcp_toolset
-#   mcp_server_name: playbook2
-#   default_config:
-#     permission_policy:
-#       type: always_ask
+  # Playbook2 (server "playbookpresalesagent", read tools only): ask first until the tool check
+  # confirms the names, then reads become always_allow.
+  - type: mcp_toolset
+    mcp_server_name: playbook2
+    default_config:
+      permission_policy:
+        type: always_ask
+# Re-enable with its server above:
 # - type: mcp_toolset
 #   mcp_server_name: synthesia
 #   default_config:
