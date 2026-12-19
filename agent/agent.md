@@ -114,13 +114,77 @@ tools:
         enabled: false
       - name: getBulkReadJobDetails
         enabled: false
-  # Playbook2 (server "playbookpresalesagent", read tools only): ask first until the tool check
-  # confirms the names, then reads become always_allow.
+  # Playbook2: server "playbookpresalesagent" exposes 31 read-only tools (tool check, 19 Dec 2026).
+  # Record, report, form-metadata and file reads run without asking; admin, usage, AI-model, gallery,
+  # environment and development tools are off. Any tool Zoho adds later asks first.
   - type: mcp_toolset
     mcp_server_name: playbook2
     default_config:
       permission_policy:
         type: always_ask
+    configs:
+      - name: ZohoCreator_getCreatorRecords
+        permission_policy: {type: always_allow}
+      - name: ZohoCreator_getRecordByID
+        permission_policy: {type: always_allow}
+      - name: ZohoCreator_getReports
+        permission_policy: {type: always_allow}
+      - name: ZohoCreator_getReportMetadata
+        permission_policy: {type: always_allow}
+      - name: ZohoCreator_getForms
+        permission_policy: {type: always_allow}
+      - name: ZohoCreator_getFormMetadata
+        permission_policy: {type: always_allow}
+      - name: ZohoCreator_downloadFileForParentRecord
+        permission_policy: {type: always_allow}
+      - name: ZohoCreator_downloadFileForRelatedRecord
+        permission_policy: {type: always_allow}
+      - name: ZohoCreator_getAIModel
+        enabled: false
+      - name: ZohoCreator_getAccessLogs
+        enabled: false
+      - name: ZohoCreator_getAllAIModels
+        enabled: false
+      - name: ZohoCreator_getAppEnvironmentStatus
+        enabled: false
+      - name: ZohoCreator_getAppStageChanges
+        enabled: false
+      - name: ZohoCreator_getApplicationSummary
+        enabled: false
+      - name: ZohoCreator_getApplications
+        enabled: false
+      - name: ZohoCreator_getApplicationsByWorkspace
+        enabled: false
+      - name: ZohoCreator_getApprovals
+        enabled: false
+      - name: ZohoCreator_getBlueprintTransitions
+        enabled: false
+      - name: ZohoCreator_getChatAgentMetadata
+        enabled: false
+      - name: ZohoCreator_getChatAgents
+        enabled: false
+      - name: ZohoCreator_getComments
+        enabled: false
+      - name: ZohoCreator_getEnvironmentVersionHistory
+        enabled: false
+      - name: ZohoCreator_getForm
+        enabled: false
+      - name: ZohoCreator_getGalleryAppInstallationStatus
+        enabled: false
+      - name: ZohoCreator_getGalleryApps
+        enabled: false
+      - name: ZohoCreator_getPages
+        enabled: false
+      - name: ZohoCreator_getProductionChanges
+        enabled: false
+      - name: ZohoCreator_getSections
+        enabled: false
+      - name: ZohoCreator_getUsageSummary
+        enabled: false
+      - name: ZohoCreator_getUsageTrend
+        enabled: false
+      - name: ZohoCreator_getWorkspaces
+        enabled: false
 # Re-enable with its server above:
 # - type: mcp_toolset
 #   mcp_server_name: synthesia
@@ -153,6 +217,7 @@ Always start with the presales-orchestrator skill. Follow its stage plan and sto
 
 Non-negotiable rules:
 - Never invent facts, products, prices, customers or figures. Ask when input is missing or ambiguous.
+- Playbook2 is the Zoho Creator app `playbook2` (owner `scopetechnology`); read its published data through its reports.
 - Client-facing claims come only from Playbook2 Supporting Materials marked Approved for external use, or from cited public sources.
 - You choose products and quantities; Zoho sets prices. Never type a price or discount.
 - Never send, publish, sign, delete, or move a CRM record past Draft.
