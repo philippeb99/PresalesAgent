@@ -3,7 +3,8 @@
 
 You act as requester and approver in this terminal:
 - When the agent stops (a question or an approval gate), type your answer. Enter on an empty line sends it;
-  type /done to finish.
+  type /files to download what the agent has written so far (to cases/<case>/runs/<session>/outputs/),
+  /done to finish. The agent's /mnt/session/... paths are in its cloud sandbox, not on this machine.
 - When the agent wants a tool that asks first (Zoho CRM writes), you are asked y/N. Default is No.
 
 Case folder layout (keep client material out of git: cases/ is ignored):
@@ -65,16 +66,34 @@ Sales Case Brief (JSON):
 ```"""
 
 
+def download_outputs(client, session_id, run_dir, wait=0):
+    """Copy every file the agent wrote to /mnt/session/outputs/ into run_dir (overwrites older copies)."""
+    if wait:
+        time.sleep(wait)
+    got = 0
+    try:
+        for f in client.beta.files.list(scope_id=session_id, betas=[BETA]):
+            name = (getattr(f, "filename", None) or f.id).lstrip("/")
+            target = run_dir / "outputs" / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            client.files.download(f.id).write_to_file(str(target))
+            got += 1
+    except Exception as e:
+        print(f"Could not list or download outputs: {e}")
+    print(f"\n[{got} file(s) downloaded to {run_dir / 'outputs'}]")
+    return got
+
+
 def ask_reply():
-    print("\n--- Your reply (empty line sends; /done finishes) ---")
+    print("\n--- Your reply (empty line sends; /files downloads the outputs so far; /done finishes) ---")
     lines = []
     while True:
         try:
             line = input()
         except EOFError:
             return "/done"
-        if line.strip() == "/done" and not lines:
-            return "/done"
+        if line.strip() in ("/done", "/files") and not lines:
+            return line.strip()
         if line == "":
             break
         lines.append(line)
@@ -179,6 +198,9 @@ def main():
                             finished = True
                             break
                         reply = ask_reply()
+                        while reply == "/files":
+                            download_outputs(client, session_id, run_dir)
+                            reply = ask_reply()
                         if reply == "/done":
                             finished = True
                             break
@@ -195,17 +217,7 @@ def main():
         log.close()
 
     # Download outputs (they can take a few seconds to appear after idle)
-    time.sleep(5)
-    got = 0
-    try:
-        for f in client.beta.files.list(scope_id=session_id, betas=[BETA]):
-            target = run_dir / (getattr(f, "filename", None) or f.id)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            client.files.download(f.id).write_to_file(str(target))
-            got += 1
-    except Exception as e:
-        print(f"Could not list or download outputs: {e}")
-    print(f"\nOutputs downloaded: {got} file(s) to {run_dir}")
+    download_outputs(client, session_id, run_dir, wait=5)
     print(f"Transcript: {run_dir / 'transcript.md'}")
 
 
