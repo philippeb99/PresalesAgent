@@ -79,9 +79,9 @@
     "./agent/agent.md": {
       "kind": "agent",
       "id": "agent_01MdoRgjdzG7hRWtgGUUnAaR",
-      "version": "3",
-      "hash": "d71ce2f2af400d6e7187246ba7ed4a7b",
-      "stamp": "3"
+      "version": "4",
+      "hash": "110a35dc4299bdaed9f04d70e7cec105",
+      "stamp": "4"
     },
     "./agent/environment.yaml": {
       "kind": "environment",
