@@ -24,6 +24,7 @@ import base64
 import getpass
 import hashlib
 import http.server
+import os
 import json
 import secrets
 import subprocess
@@ -211,12 +212,16 @@ def main():
 
     server = http.server.HTTPServer(("127.0.0.1", a.port), CallbackHandler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    print("\nOpen this address in your browser and sign in (it opens automatically where possible):\n")
+    print("\nOpen this address in your browser and sign in in your Windows browser:\n")
     print(auth_url + "\n")
-    try:
-        webbrowser.open(auth_url)
-    except Exception:
-        pass
+    # In WSL or as root, a Linux browser either fails or can block this terminal: open it yourself.
+    in_wsl = "microsoft" in open("/proc/version").read().lower() if os.path.exists("/proc/version") else False
+    if not in_wsl and os.geteuid() != 0:
+        try:
+            threading.Thread(target=webbrowser.open, args=(auth_url,), daemon=True).start()
+        except Exception:
+            pass
+    print("Waiting for the browser sign-in (up to 10 minutes)...", flush=True)
     deadline = time.time() + 600
     while not CallbackHandler.result and time.time() < deadline:
         time.sleep(0.5)
@@ -228,6 +233,7 @@ def main():
         sys.exit(f"Sign-in refused: {res.get('error')} {res.get('error_description', '')}")
     if res.get("state") != state:
         sys.exit("State mismatch: sign-in response rejected.")
+    print("Sign-in received. Exchanging the code for tokens...", flush=True)
 
     # Token exchange
     form = {"grant_type": "authorization_code", "code": res["code"], "redirect_uri": redirect_uri,
@@ -240,7 +246,10 @@ def main():
         headers["Authorization"] = f"Basic {basic}"
     elif client_secret:
         form["client_secret"] = client_secret
-    status, tok, _ = http_json(asm["token_endpoint"], form, headers, form=True)
+    try:
+        status, tok, _ = http_json(asm["token_endpoint"], form, headers, form=True)
+    except (urllib.error.URLError, TimeoutError) as e:
+        sys.exit(f"Token exchange did not answer: {e}")
     if status != 200 or "access_token" not in tok:
         sys.exit(f"Token exchange failed (HTTP {status}): {tok.get('error_description') or tok.get('error')}")
 
@@ -267,8 +276,12 @@ def main():
         return
 
     # Store: secrets go to ant on stdin only
-    p = subprocess.run(["ant", "beta:vaults:credentials", "create", "--vault-id", a.vault_id],
-                       input=json.dumps(cred), text=True, capture_output=True)
+    print("Tokens received. Storing the credential in the vault...", flush=True)
+    try:
+        p = subprocess.run(["ant", "beta:vaults:credentials", "create", "--vault-id", a.vault_id],
+                           input=json.dumps(cred), text=True, capture_output=True, timeout=120)
+    except subprocess.TimeoutExpired:
+        sys.exit("ant did not finish within 2 minutes. Check the vault with: ant beta:vaults:credentials list")
     cred = None
     if p.returncode != 0:
         err = p.stderr.strip() or p.stdout.strip()
