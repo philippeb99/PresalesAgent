@@ -18,6 +18,7 @@ Status: Phase 0 scaffold (drafts). Nothing here has been deployed.
 | `learnings/seed/` | Seed files for the `presales-learnings` memory store |
 | `memory_stores/presales-learnings.yaml` | Memory store definition, applied with `ant apply` |
 | `scripts/load_learnings.sh` | Loads reviewed `learnings/seed/` files into the memory store |
+| `scripts/update_learnings.sh` | Pushes later edits of `learnings/seed/` to the store (update by path; creates new files; deletes nothing) |
 | `scripts/apply_agent.sh` | Applies `agent/agent.md` with the Playbook2 address (it holds a Zoho key) taken from the git-ignored `agent/.local/playbook2_url` |
 | `scripts/hooks/pre-commit` | Blocks commits containing a keyed Zoho MCP address. Enable once per clone: `git config core.hooksPath scripts/hooks` |
 | `scripts/run_case.py` | Runs a test case interactively (you answer questions and approve gates in the terminal); downloads outputs to `cases/<case>/runs/` (git-ignored) |
