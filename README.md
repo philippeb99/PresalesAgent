@@ -20,6 +20,7 @@ Status: Phase 0 scaffold (drafts). Nothing here has been deployed.
 | `scripts/load_learnings.sh` | Loads reviewed `learnings/seed/` files into the memory store |
 | `scripts/apply_agent.sh` | Applies `agent/agent.md` with the Playbook2 address (it holds a Zoho key) taken from the git-ignored `agent/.local/playbook2_url` |
 | `scripts/hooks/pre-commit` | Blocks commits containing a keyed Zoho MCP address. Enable once per clone: `git config core.hooksPath scripts/hooks` |
+| `scripts/run_case.py` | Runs a test case interactively (you answer questions and approve gates in the terminal); downloads outputs to `cases/<case>/runs/` (git-ignored) |
 | `scripts/mcp_vault_signin.py` | One-time OAuth sign-in per MCP server; stores the tokens straight in the vault (never printed or saved) |
 | `claude-lock.json` | Written by `ant apply` (resource IDs per file). Commit it; never edit by hand |
 | `evals/` | Golden cases and the scoring rubric |

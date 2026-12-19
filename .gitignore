@@ -29,3 +29,6 @@ tool_check_output*.txt
 
 # Local-only values that must never be committed (keyed MCP addresses)
 agent/.local/
+
+# Test-case inputs and outputs: client material stays local
+cases/
