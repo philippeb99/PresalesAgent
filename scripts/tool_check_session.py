@@ -95,8 +95,10 @@ def main():
                 t = text_of(event)
                 print(t, end="", flush=True)
                 answer.append(t)
-            elif "tool_use" in etype or "confirmation" in etype:
-                print(f"\n[event {etype}: the agent tried a tool; nothing was approved]")
+            elif "confirmation" in etype:
+                print(f"\n[event {etype}: a tool needs approval; this script approves nothing]")
+            elif "tool_use" in etype:
+                print(f"\n[event {etype}: the agent called a tool]")
             elif etype in ("session.status_idled", "session.status_terminated"):
                 break
             if time.time() > deadline:
