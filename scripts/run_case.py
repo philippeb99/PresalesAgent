@@ -158,6 +158,17 @@ def main():
     seen = set()
     pending_text = first
     finished = False
+    if a.resume:
+        # A resumed session is usually idle and waiting for you, so no events arrive until you reply.
+        print("Resumed. The agent is waiting for your reply (type /files to download its outputs first).")
+        reply = ask_reply()
+        while reply == "/files":
+            download_outputs(client, session_id, run_dir)
+            reply = ask_reply()
+        if reply == "/done" or not reply:
+            finished = True
+        else:
+            pending_text = reply
     try:
         while not finished:
             with client.beta.sessions.events.stream(session_id) as stream:
