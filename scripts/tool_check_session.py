@@ -10,7 +10,7 @@ Run in WSL from the repo root, after `ant apply agent/agent.md`:
   .venv/bin/python scripts/tool_check_session.py --vault-id vlt_011Ci7LCWdntwkqnfRqVPBVA
 
 The API key is read from ANTHROPIC_API_KEY or asked for (hidden input); it is never printed or saved.
-Output: the agent's answer on screen and in tool_check_output.txt (no secrets in it).
+Output: the agent's answer on screen and in tool_check_output_<session id>.txt (no secrets in it).
 """
 import argparse
 import getpass
@@ -105,9 +105,10 @@ def main():
                 print("\n[timed out]")
                 break
 
-    with open("tool_check_output.txt", "w") as f:
-        f.write("".join(answer))
-    print(f"\n\nSaved: tool_check_output.txt  (session {session.id})")
+    out = os.path.abspath(f"tool_check_output_{session.id}.txt")
+    with open(out, "w") as f:
+        f.write(f"Session: {session.id}\nAgent: {agent_id}\n\n" + "".join(answer))
+    print(f"\n\nSaved: {out}")
 
 
 if __name__ == "__main__":
