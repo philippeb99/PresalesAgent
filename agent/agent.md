@@ -20,50 +20,19 @@ mcp_servers:
     url: https://mcp.synthesia.io/mcp
 tools:
   - type: agent_toolset_20260401
+  # PHASE 0 TOOL CHECK: every Zoho tool asks first, with no per-tool rules yet.
+  # After scripts/tool_check_session.py lists the real tool names, reads become always_allow
+  # and deletes, user and settings changes are disabled by name.
   - type: mcp_toolset
     mcp_server_name: zoho-crm
     default_config:
       permission_policy:
         type: always_ask
-    configs:
-      - name: getRecords
-        permission_policy: {type: always_allow}
-      - name: getRecord
-        permission_policy: {type: always_allow}
-      - name: searchRecords
-        permission_policy: {type: always_allow}
-      - name: executeCOQLQuery
-        permission_policy: {type: always_allow}
-      - name: getRelatedRecords
-        permission_policy: {type: always_allow}
-      - name: getFields
-        permission_policy: {type: always_allow}
-      - name: deleteRecord
-        enabled: false
-      - name: deleteRecords
-        enabled: false
-      - name: deleteNotesModule
-        enabled: false
-      - name: delinkSpecificRelatedRecord
-        enabled: false
-      - name: updateUser
-        enabled: false
-      - name: updateSingleUser
-        enabled: false
   - type: mcp_toolset
     mcp_server_name: playbook2
     default_config:
-      enabled: false
-    configs:
-      - name: ZohoCreator_getCreatorRecords
-        enabled: true
-        permission_policy: {type: always_allow}
-      - name: ZohoCreator_getRecordByID
-        enabled: true
-        permission_policy: {type: always_allow}
-      - name: ZohoCreator_getReports
-        enabled: true
-        permission_policy: {type: always_allow}
+      permission_policy:
+        type: always_ask
   - type: mcp_toolset
     mcp_server_name: synthesia
     default_config:
