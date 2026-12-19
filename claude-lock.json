@@ -6,12 +6,72 @@
     "workspace_id": "wrkspc_01TZag1MsBpmBtToXjkXn76X"
   },
   "resources": {
+    "./.claude/skills/brand-and-claims-qa": {
+      "kind": "skill",
+      "id": "skill_01EWUWDGmQwnjD1ztD8uu8AQ",
+      "version": "skver_0181FacbxFxupkkFMG82aEYd",
+      "hash": "cdc5929c89986ae00df13628843a6392"
+    },
+    "./.claude/skills/case-close-and-learn": {
+      "kind": "skill",
+      "id": "skill_01F8P1tydgZLYYkFmKxSpQyQ",
+      "version": "skver_01VSWa2m9mQhVcLnK7WQz3sn",
+      "hash": "d13a23523f6d3ace68b9d9e745909ab6"
+    },
+    "./.claude/skills/case-context": {
+      "kind": "skill",
+      "id": "skill_012ytDhTjnhmaza4kcTEEFja",
+      "version": "skver_016EqVac3VXhQeh4KV8uFjau",
+      "hash": "095a36bd5bc050924832e59169a43cd0"
+    },
+    "./.claude/skills/deck-builder": {
+      "kind": "skill",
+      "id": "skill_013ANJtN6L9pZ5zXCZEoW9yQ",
+      "version": "skver_01SMDXTYLtsZKRncE4KDzXqp",
+      "hash": "cce0efceaf0921a38a0a77664e18aea1"
+    },
+    "./.claude/skills/presales-orchestrator": {
+      "kind": "skill",
+      "id": "skill_011e3QNY5fw4uJDQpA2JsqU5",
+      "version": "skver_01XG4HhGaiJG7Ei94xx3ZpzV",
+      "hash": "2301d2700d690ec177515dd1c1e7e7cb"
+    },
+    "./.claude/skills/proposal-builder": {
+      "kind": "skill",
+      "id": "skill_01Pd614fqzNbWkbr88NXS62z",
+      "version": "skver_01YE76vAeA8s2up2AKr9bFYY",
+      "hash": "04461e5f87dfac09a649752f91148c70"
+    },
+    "./.claude/skills/prospect-research": {
+      "kind": "skill",
+      "id": "skill_01TZuSZP8hZADExrSe8hp3Bm",
+      "version": "skver_01NV1Xdt9GFuqfMywd3jWGJC",
+      "hash": "6ff0f498370e9d49e9f65e46cbda76a2"
+    },
+    "./.claude/skills/requirements-extraction": {
+      "kind": "skill",
+      "id": "skill_01JQLQ1ShrTYmDPhHHLVLXSL",
+      "version": "skver_01EzrzYMnd1jH22qyTTwxuWF",
+      "hash": "b0476a75612338da3b36a93f6fe83d80"
+    },
+    "./.claude/skills/solution-design": {
+      "kind": "skill",
+      "id": "skill_01CbFSsoU19nqMF5HhK7eDoQ",
+      "version": "skver_01BKSmmTTg97gBAzcWZdnvZZ",
+      "hash": "7b0e6595e93847208d582d2df91ac0af"
+    },
+    "./.claude/skills/video-producer": {
+      "kind": "skill",
+      "id": "skill_01WLfV4LMYoe9tCGzgWDhkXb",
+      "version": "skver_01VHHRot9UBXxjigarXRQ5Rg",
+      "hash": "e27406659916859808f914dd3b83232c"
+    },
     "./agent/agent.md": {
       "kind": "agent",
       "id": "agent_01MdoRgjdzG7hRWtgGUUnAaR",
-      "version": "1",
-      "hash": "5532630d3d36eb35f4b7b289c09166ba",
-      "stamp": "1"
+      "version": "2",
+      "hash": "84d9b1a81e642df521d6837282650625",
+      "stamp": "2"
     },
     "./agent/environment.yaml": {
       "kind": "environment",
