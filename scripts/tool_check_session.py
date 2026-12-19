@@ -82,32 +82,40 @@ def main():
     )
     print(f"Session: {session.id}")
 
-    answer = []
-    deadline = time.time() + a.timeout
-    with client.beta.sessions.events.stream(session.id) as stream:
-        client.beta.sessions.events.send(
-            session.id,
-            events=[{"type": "user.message", "content": [{"type": "text", "text": PROMPT}]}],
-        )
-        for event in stream:
-            etype = getattr(event, "type", "")
-            if etype == "agent.message":
-                t = text_of(event)
-                print(t, end="", flush=True)
-                answer.append(t)
-            elif "confirmation" in etype:
-                print(f"\n[event {etype}: a tool needs approval; this script approves nothing]")
-            elif "tool_use" in etype:
-                print(f"\n[event {etype}: the agent called a tool]")
-            elif etype in ("session.status_idled", "session.status_terminated"):
-                break
-            if time.time() > deadline:
-                print("\n[timed out]")
-                break
-
     out = os.path.abspath(f"tool_check_output_{session.id}.txt")
-    with open(out, "w") as f:
-        f.write(f"Session: {session.id}\nAgent: {agent_id}\n\n" + "".join(answer))
+    f = open(out, "w")
+    f.write(f"Session: {session.id}\nAgent: {agent_id}\n\n")
+    f.flush()
+    deadline = time.time() + a.timeout
+    try:
+        with client.beta.sessions.events.stream(session.id) as stream:
+            client.beta.sessions.events.send(
+                session.id,
+                events=[{"type": "user.message", "content": [{"type": "text", "text": PROMPT}]}],
+            )
+            for event in stream:
+                etype = getattr(event, "type", "") or ""
+                if etype == "agent.message":
+                    t = text_of(event)
+                    print(t, end="", flush=True)
+                    f.write(t)
+                    f.flush()
+                elif "confirmation" in etype:
+                    print(f"\n[event {etype}: a tool needs approval; this script approves nothing]")
+                elif "tool_use" in etype:
+                    print(f"\n[event {etype}: the agent called a tool]")
+                elif "requires_action" in etype:
+                    print(f"\n[event {etype}: the session is waiting for an approval; stopping]")
+                    break
+                elif "idle" in etype or "terminated" in etype or "end_turn" in str(getattr(event, "stop_reason", "")):
+                    break
+                if time.time() > deadline:
+                    print("\n[timed out]")
+                    break
+    except KeyboardInterrupt:
+        print("\n[stopped with Ctrl+C; the answer so far is saved]")
+    finally:
+        f.close()
     print(f"\n\nSaved: {out}")
 
 
