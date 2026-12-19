@@ -21,7 +21,7 @@ import time
 
 PROMPT = (
     "Phase 0 tool check. Do not call any tool. "
-    "List every tool available to you, grouped by MCP server name (zoho-crm, playbook2, synthesia) "
+    "List every tool available to you, grouped by MCP server name "
     "and then the built-in tools. Give each tool's exact name, one per line, with a one-line purpose. "
     "End with the total count per server."
 )

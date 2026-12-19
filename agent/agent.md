@@ -12,12 +12,13 @@ mcp_servers:
   - type: url
     name: zoho-crm
     url: https://claude-zohocrm.zohomcp.eu/mcp/message
-  - type: url
-    name: playbook2
-    url: <PHASE0 Zoho Creator MCP URL, OAuth mode, no key in the path>
-  - type: url
-    name: synthesia
-    url: https://mcp.synthesia.io/mcp
+# Not yet signed in to the vault, so left out of the agent until they are (an unmatched server cannot authenticate):
+#  - type: url
+#    name: playbook2
+#    url: <PHASE0 Zoho Creator MCP URL, OAuth mode, no key in the path>
+#  - type: url
+#    name: synthesia
+#    url: https://mcp.synthesia.io/mcp
 tools:
   - type: agent_toolset_20260401
   # PHASE 0 TOOL CHECK: every Zoho tool asks first, with no per-tool rules yet.
@@ -28,21 +29,22 @@ tools:
     default_config:
       permission_policy:
         type: always_ask
-  - type: mcp_toolset
-    mcp_server_name: playbook2
-    default_config:
-      permission_policy:
-        type: always_ask
-  - type: mcp_toolset
-    mcp_server_name: synthesia
-    default_config:
-      permission_policy:
-        type: always_ask
-    configs:
-      - name: syren_publish_video
-        enabled: false
-      - name: delete_draft
-        enabled: false
+# Re-enable with their servers above:
+# - type: mcp_toolset
+#   mcp_server_name: playbook2
+#   default_config:
+#     permission_policy:
+#       type: always_ask
+# - type: mcp_toolset
+#   mcp_server_name: synthesia
+#   default_config:
+#     permission_policy:
+#       type: always_ask
+#   configs:
+#     - name: syren_publish_video
+#       enabled: false
+#     - name: delete_draft
+#       enabled: false
 skills:
   - type: anthropic
     skill_id: pptx
