@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Phase 0 check: start one session of the Presales Agent and ask it to list its tools.
+"""Phase 0 check: start one session of the Presales Agent and ask it to list its tools, skills and memory.
 
 Purpose: get the exact MCP tool names from Zoho CRM, Playbook2 (Zoho Creator) and Synthesia,
 so the per-tool permission rules in agent/agent.md can be written against real names.
 The agent is told not to call any tool; every MCP tool is set to always_ask, so nothing runs unapproved.
 
 Run in WSL from the repo root, after `ant apply agent/agent.md`:
-  pip install --break-system-packages anthropic
-  python3 scripts/tool_check_session.py --vault-id vlt_011Ci7LCWdntwkqnfRqVPBVA
+  python3 -m venv .venv && .venv/bin/pip install anthropic
+  .venv/bin/python scripts/tool_check_session.py --vault-id vlt_011Ci7LCWdntwkqnfRqVPBVA
 
 The API key is read from ANTHROPIC_API_KEY or asked for (hidden input); it is never printed or saved.
 Output: the agent's answer on screen and in tool_check_output.txt (no secrets in it).
@@ -23,6 +23,8 @@ PROMPT = (
     "Phase 0 tool check. Do not call any tool. "
     "List every tool available to you, grouped by MCP server name "
     "and then the built-in tools. Give each tool's exact name, one per line, with a one-line purpose. "
+    "Then list the skills available to you by name, and any memory stores mounted in this session "
+    "with their access mode. Read the learnings store's file list only (no other tool). "
     "End with the total count per server."
 )
 
@@ -32,9 +34,10 @@ def lock_ids(path="claude-lock.json"):
         res = json.load(f)["resources"]
     agent = next((v["id"] for k, v in res.items() if v.get("kind") == "agent"), None)
     env = next((v["id"] for k, v in res.items() if v.get("kind") == "environment"), None)
+    store = next((v["id"] for k, v in res.items() if v.get("kind") == "memory_store" and "presales-learnings" in k), None)
     if not agent or not env:
         sys.exit("claude-lock.json has no agent or environment. Run: ant apply agent/agent.md")
-    return agent, env
+    return agent, env, store
 
 
 def text_of(event):
@@ -55,17 +58,26 @@ def main():
     try:
         import anthropic
     except ImportError:
-        sys.exit("Install the SDK first: pip install --break-system-packages anthropic")
+        sys.exit("Install the SDK first: python3 -m venv .venv && .venv/bin/pip install anthropic")
 
     key = os.environ.get("ANTHROPIC_API_KEY") or getpass.getpass("Anthropic API key (presales-agent workspace, hidden): ")
     client = anthropic.Anthropic(api_key=key)
     key = None
 
-    agent_id, env_id = lock_ids()
+    agent_id, env_id, store_id = lock_ids()
+    resources = []
+    if store_id:
+        resources.append({
+            "type": "memory_store",
+            "memory_store_id": store_id,
+            "access": "read_only",
+            "instructions": "Curated Scope presales learnings: rules, products, segments, method. Read-only.",
+        })
     session = client.beta.sessions.create(
         agent=agent_id,
         environment_id=env_id,
         vault_ids=[a.vault_id],
+        resources=resources,
         title="Phase 0 tool check",
     )
     print(f"Session: {session.id}")

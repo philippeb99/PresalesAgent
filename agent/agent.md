@@ -21,14 +21,97 @@ mcp_servers:
 #    url: https://mcp.synthesia.io/mcp
 tools:
   - type: agent_toolset_20260401
-  # PHASE 0 TOOL CHECK: every Zoho tool asks first, with no per-tool rules yet.
-  # After scripts/tool_check_session.py lists the real tool names, reads become always_allow
-  # and deletes, user and settings changes are disabled by name.
+  # Zoho CRM: names confirmed by the Phase 0 tool check (session sesn_014M7H4qgQac5KR9v1TSwdPW, 19 Dec 2026), 41 tools.
+  # Reads run without asking; record and note writes ask first; deletes, conversions, user, field,
+  # variable and tag changes are off. Any tool the server adds later falls to the default: ask first.
   - type: mcp_toolset
     mcp_server_name: zoho-crm
     default_config:
       permission_policy:
         type: always_ask
+    configs:
+      - name: executeCOQLQuery
+        permission_policy: {type: always_allow}
+      - name: getRecords
+        permission_policy: {type: always_allow}
+      - name: getRecord
+        permission_policy: {type: always_allow}
+      - name: searchRecords
+        permission_policy: {type: always_allow}
+      - name: getRelatedRecords
+        permission_policy: {type: always_allow}
+      - name: getRelatedRecord
+        permission_policy: {type: always_allow}
+      - name: getFields
+        permission_policy: {type: always_allow}
+      - name: getModules
+        permission_policy: {type: always_allow}
+      - name: getModuleByApiName
+        permission_policy: {type: always_allow}
+      - name: getLayouts
+        permission_policy: {type: always_allow}
+      - name: getLayoutById
+        permission_policy: {type: always_allow}
+      - name: getRelatedLists
+        permission_policy: {type: always_allow}
+      - name: getOrganization
+        permission_policy: {type: always_allow}
+      - name: getUsers
+        permission_policy: {type: always_allow}
+      - name: getSingleUser
+        permission_policy: {type: always_allow}
+      - name: getTags
+        permission_policy: {type: always_allow}
+      - name: getTimelines
+        permission_policy: {type: always_allow}
+      - name: getVariables
+        permission_policy: {type: always_allow}
+      - name: getVariableById
+        permission_policy: {type: always_allow}
+      - name: createRecords
+        permission_policy: {type: always_ask}
+      - name: updateRecord
+        permission_policy: {type: always_ask}
+      - name: updateRecords
+        permission_policy: {type: always_ask}
+      - name: updateRelatedRecords
+        permission_policy: {type: always_ask}
+      - name: updateSpecificRelatedRecord
+        permission_policy: {type: always_ask}
+      - name: createNotesModule
+        permission_policy: {type: always_ask}
+      - name: updateNotesModule
+        permission_policy: {type: always_ask}
+      - name: convertInventory
+        enabled: false
+      - name: createFields
+        enabled: false
+      - name: createTags
+        enabled: false
+      - name: postAddTags
+        enabled: false
+      - name: deleteNotesModule
+        enabled: false
+      - name: deleteRecord
+        enabled: false
+      - name: deleteRecords
+        enabled: false
+      - name: delinkSpecificRelatedRecord
+        enabled: false
+      - name: upsertRecords
+        enabled: false
+      - name: updateSingleUser
+        enabled: false
+      - name: updateUser
+        enabled: false
+      - name: updateVariableById
+        enabled: false
+      - name: getAllTerritories
+        enabled: false
+      - name: getAssignmentRules
+        enabled: false
+      - name: getBulkReadJobDetails
+        enabled: false
 # Re-enable with their servers above:
 # - type: mcp_toolset
 #   mcp_server_name: playbook2
@@ -54,7 +137,8 @@ skills:
     skill_id: xlsx
   - type: anthropic
     skill_id: pdf
-# Custom skills load from this repository's .claude/skills/ when the repo is mounted on the session.
+  # The ten pipeline skills, uploaded by ant apply and pinned to the version applied.
+  - ../.claude/skills/*
 ---
 
 You are the Scope Presales Agent for Scope Technology, a hardware-agnostic telematics software platform company founded in 1999.
