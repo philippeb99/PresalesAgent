@@ -1,7 +1,8 @@
 """POST /v1/cases: validate the brief, create the case memory store, upload files, start the session.
 
 Body: {"brief": {...Sales Case Brief...}, "files": [{"name": "rfp.pdf", "content_base64": "..."}],
-       "channel": "claude" | "sharepoint" | "zoho_crm" | "api"}
+       "channel": "claude" | "sharepoint" | "zoho_crm" | "api",
+       "max_spend_usd": 2}   optional; can lower the standard cap per case, never raise it
 Returns 201 {"case_id", "session_id", "case_store_id", "status"}.
 """
 import base64
@@ -19,6 +20,17 @@ def create_case(req: func.HttpRequest) -> func.HttpResponse:
     return handle(auth.caller_email(req.headers), body_json(req))
 
 
+def spend_cap_cents(requested):
+    """The lower of the standard cap and the requested one. Raises ValueError on a bad request."""
+    standard = settings.SESSION_BUDGET_CENTS()
+    if requested is None:
+        return standard
+    if isinstance(requested, bool) or not isinstance(requested, (int, float)) or not 0.01 <= requested <= 1_000_000:
+        raise ValueError
+    cents = int(round(requested * 100))
+    return min(cents, int(standard)) if standard else cents
+
+
 def handle(email: str, body) -> func.HttpResponse:
     """Used by the HTTP route and by the Claude connector (mcp_server.py)."""
     if not auth.is_allowed(email):
@@ -34,6 +46,11 @@ def handle(email: str, body) -> func.HttpResponse:
     problems = brief_schema.errors(brief)
     if problems:
         return error(422, "The brief does not match the Sales Case Brief schema", problems=problems)
+
+    try:
+        cap = spend_cap_cents(body.get("max_spend_usd"))
+    except ValueError:
+        return error(400, "max_spend_usd must be a number of US dollars, 0.01 or more")
 
     c = client()
     case_id = brief["case_id"]
@@ -56,8 +73,8 @@ def handle(email: str, body) -> func.HttpResponse:
                       "instructions": f"Case memory for {case_id}: case state, decisions and notes for this case only."})
 
     extra = {}
-    if settings.SESSION_BUDGET_CENTS():
-        extra["budget"] = {"type": "limit", "max_list_cost": {"amount": settings.SESSION_BUDGET_CENTS(), "currency": "USD"}}
+    if cap:
+        extra["budget"] = {"type": "limit", "max_list_cost": {"amount": str(cap), "currency": "USD"}}
     session = c.beta.sessions.create(
         agent=settings.AGENT_ID(), environment_id=settings.ENVIRONMENT_ID(), vault_ids=[settings.VAULT_ID()],
         resources=resources, title=f"{case_id} {brief['target']['company']}",
@@ -68,4 +85,5 @@ def handle(email: str, body) -> func.HttpResponse:
 
     case_table.create_case(case_id, session_id=session.id, store_id=store.id, status="running",
                            requester=email, channel=channel, company=brief["target"]["company"])
-    return ok({"case_id": case_id, "session_id": session.id, "case_store_id": store.id, "status": "running"}, 201)
+    return ok({"case_id": case_id, "session_id": session.id, "case_store_id": store.id, "status": "running",
+               "spend_cap_usd": int(cap) / 100 if cap else None}, 201)

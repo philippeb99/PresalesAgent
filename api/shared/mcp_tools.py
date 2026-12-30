@@ -23,6 +23,8 @@ TOOLS = [
           "and submit only after they confirm. Include video in the outputs only if the user asked for it. "
           "The agent works for minutes to hours; use get_case to follow it.",
           {"brief": {"type": "object", "description": "Sales Case Brief matching get_brief_format. Leave case_id null."},
+           "max_spend_usd": {"type": "number", "description": "Spend cap for this case in US dollars, when the user "
+                             "gives one. It can only lower the standard cap. Check spend_cap_usd in the result."},
            "files": {"type": "array", "description": "Source material, such as the customer's request.",
                      "items": {"type": "object", "properties": {
                          "name": {"type": "string", "description": "File name with extension"},

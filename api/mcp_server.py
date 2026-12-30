@@ -49,7 +49,8 @@ def submit(email, a):
         if not content:
             raise ToolError(f"File {f['name']} is empty")
         files.append({"name": f["name"], "content_base64": content})
-    return data(create_case.handle(email, {"brief": brief, "files": files, "channel": "claude"}))
+    return data(create_case.handle(email, {"brief": brief, "files": files, "channel": "claude",
+                                            "max_spend_usd": a.get("max_spend_usd")}))
 
 
 def outputs(email, a):
@@ -128,7 +129,7 @@ def mcp_server(req: func.HttpRequest) -> func.HttpResponse:
     if method == "initialize":
         asked = params.get("protocolVersion")
         result = {"protocolVersion": asked if asked in VERSIONS else VERSIONS[0], "capabilities": {"tools": {}},
-                  "serverInfo": {"name": "scope-presales", "title": "Scope Presales", "version": "0.2.1"},
+                  "serverInfo": {"name": "scope-presales", "title": "Scope Presales", "version": "0.2.2"},
                   "instructions": "Submit and follow Scope presales cases. The user decides every gate and tool approval."}
     elif method == "ping":
         result = {}
