@@ -34,6 +34,18 @@ config:
       # Pilot case targets: add the prospect's domains before each case, remove them at case close
       - slb.com
       - "*.slb.com"
+      # Liderman (Peru), Intcomex opportunity INTC001-OPP-1013
+      - liderman.com.pe
+      - "*.liderman.com.pe"
+      - forbes.pe
+      - gestion.pe
+      - www.peru-retail.com
+      - cipia.com
+      - "*.cipia.com"
+      - wialon.com
+      - "*.wialon.com"
+      - www.gob.pe
+      - www.inei.gob.pe
       # Company reference and filings
       - "*.wikipedia.org"
       - www.sec.gov
