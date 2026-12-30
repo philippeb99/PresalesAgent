@@ -1,0 +1,13 @@
+"""Test setup: run from api/ so 'shared' and the function modules import as in Azure."""
+import os
+import sys
+
+HERE = os.path.dirname(__file__)
+sys.path.insert(0, os.path.dirname(HERE))
+os.environ.setdefault("PRESALES_AGENT_ID", "agent_test")
+os.environ.setdefault("PRESALES_ENVIRONMENT_ID", "env_test")
+os.environ.setdefault("PRESALES_VAULT_ID", "vlt_test")
+os.environ.setdefault("PRESALES_LEARNINGS_STORE_ID", "memstore_learn")
+os.environ.setdefault("PRESALES_ALLOWED_USERS", "pb@scope.test,staff@scope.test")
+os.environ.setdefault("PRESALES_APPROVERS", "pb@scope.test")
+os.environ.setdefault("ANTHROPIC_API_KEY", "test-key")

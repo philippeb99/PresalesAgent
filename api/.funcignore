@@ -1,0 +1,6 @@
+tests/
+.venv/
+local.settings.json
+local.settings.example.json
+__pycache__/
+*.pyc

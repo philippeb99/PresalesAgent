@@ -1,0 +1,17 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "ANTHROPIC_API_KEY": "@Microsoft.KeyVault(VaultName=<key-vault>;SecretName=anthropic-api-key)",
+    "ANTHROPIC_WEBHOOK_SIGNING_KEY": "@Microsoft.KeyVault(VaultName=<key-vault>;SecretName=anthropic-webhook-signing-key)",
+    "PRESALES_AGENT_ID": "agent_01MdoRgjdzG7hRWtgGUUnAaR",
+    "PRESALES_ENVIRONMENT_ID": "env_01NvDtvtsWEeqURwwrrtcUaF",
+    "PRESALES_VAULT_ID": "vlt_011Ci7LCWdntwkqnfRqVPBVA",
+    "PRESALES_LEARNINGS_STORE_ID": "memstore_013UyU23bvKHh6j5SBQpChu4",
+    "PRESALES_ALLOWED_USERS": "philippe.benoliel@scopetechnology.com",
+    "PRESALES_APPROVERS": "philippe.benoliel@scopetechnology.com",
+    "PRESALES_CASE_TABLE": "presalescases",
+    "PRESALES_SESSION_BUDGET_USD_CENTS": "5000"
+  }
+}
