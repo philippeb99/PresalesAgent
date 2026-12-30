@@ -6,9 +6,10 @@ import azure.functions as func
 import pytest
 from tests.fakes import FakeClient, FakeTable, principal
 
-import anthropic_webhook, create_case, download_artifact, get_case, list_artifacts, post_answers, post_approval
+import anthropic_webhook, create_case, download_artifact, get_case, list_artifacts, list_cases, post_answers, post_approval
 
-MODULES = (create_case, post_answers, post_approval, get_case, list_artifacts, download_artifact, anthropic_webhook)
+MODULES = (create_case, post_answers, post_approval, get_case, list_artifacts, download_artifact, anthropic_webhook,
+           list_cases)
 BRIEF = json.loads((pathlib.Path(__file__).resolve().parents[2] / "schemas" / "examples" /
                     "brief_partner_issued_es.json").read_text())
 

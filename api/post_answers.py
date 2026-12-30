@@ -12,13 +12,15 @@ bp = func.Blueprint()
 
 @bp.route(route="v1/cases/{case_id}/answers", methods=["POST"], auth_level=func.AuthLevel.FUNCTION)
 def post_answers(req: func.HttpRequest) -> func.HttpResponse:
-    email = auth.caller_email(req.headers)
+    return handle(auth.caller_email(req.headers), req.route_params["case_id"], body_json(req) or {})
+
+
+def handle(email: str, case_id: str, body: dict) -> func.HttpResponse:
     if not auth.is_allowed(email):
         return error(403, "Caller is not allowed", caller=email or None)
-    case = case_table.get_case(req.route_params["case_id"])
+    case = case_table.get_case(case_id)
     if not case:
         return error(404, "Unknown case")
-    body = body_json(req) or {}
     text = str(body.get("text") or "").strip()
     if not text:
         return error(400, "Body must be JSON with a non-empty 'text'")

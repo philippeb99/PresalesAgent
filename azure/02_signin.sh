@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Entra ID sign-in for the API: app registration (Scope tenant only) and Function App authentication.
-# Calls without a valid Scope sign-in get 401. Only the Anthropic webhook path is excluded.
+# Calls without a valid Scope sign-in get 401. Excluded: the Anthropic webhook (signature checked in code) and the
+# Claude connector paths (Scope sign-in checked in code, because Claude needs its own 401 format).
 # Run before 04_deploy.sh, so the code is never online without sign-in. Safe to rerun.
 set -euo pipefail
 cd "$(dirname "$0")"; . ./config.env
@@ -34,8 +35,15 @@ if [ -z "$SCOPE_ID" ]; then
       \"userConsentDescription\": \"Submit and follow presales cases as you\"}]}}"
   sleep 10
 fi
+# The Claude connector registration (07_connector.sh), when it exists
+CONNECTOR_ID=$(az ad app list --filter "displayName eq '$CONNECTOR_APP_NAME'" --query "[0].appId" -o tsv)
+PREAUTH="{\"appId\": \"$AZ_CLI_ID\", \"delegatedPermissionIds\": [\"$SCOPE_ID\"]}"; ALLOWED="\"$CLIENT_ID\", \"$AZ_CLI_ID\""
+if [ -n "$CONNECTOR_ID" ]; then
+  PREAUTH="$PREAUTH, {\"appId\": \"$CONNECTOR_ID\", \"delegatedPermissionIds\": [\"$SCOPE_ID\"]}"
+  ALLOWED="$ALLOWED, \"$CONNECTOR_ID\""
+fi
 az rest --method PATCH --url "$GRAPH/applications/$OBJECT_ID" --headers "Content-Type=application/json" --body "{
-  \"api\": {\"preAuthorizedApplications\": [{\"appId\": \"$AZ_CLI_ID\", \"delegatedPermissionIds\": [\"$SCOPE_ID\"]}]}}"
+  \"api\": {\"preAuthorizedApplications\": [$PREAUTH]}}"
 az ad sp show --id "$CLIENT_ID" -o none 2>/dev/null || az ad sp create --id "$CLIENT_ID" -o none
 
 az rest --method PUT \
@@ -43,11 +51,13 @@ az rest --method PUT \
   --headers "Content-Type=application/json" -o none --body "{\"properties\": {
     \"platform\": {\"enabled\": true},
     \"globalValidation\": {\"requireAuthentication\": true, \"unauthenticatedClientAction\": \"Return401\",
-      \"excludedPaths\": [\"/internal/anthropic-webhook\"]},
+      \"excludedPaths\": [\"/internal/anthropic-webhook\", \"/mcp\", \"/dl\", \"/oauth/authorize\", \"/oauth/token\",
+        \"/.well-known/oauth-protected-resource\", \"/.well-known/oauth-protected-resource/mcp\",
+        \"/.well-known/oauth-authorization-server\"]},
     \"identityProviders\": {\"azureActiveDirectory\": {\"enabled\": true,
       \"registration\": {\"openIdIssuer\": \"https://login.microsoftonline.com/$TENANT_ID/v2.0\", \"clientId\": \"$CLIENT_ID\"},
       \"validation\": {\"allowedAudiences\": [\"$CLIENT_ID\", \"api://$CLIENT_ID\"],
-        \"defaultAuthorizationPolicy\": {\"allowedApplications\": [\"$CLIENT_ID\", \"$AZ_CLI_ID\"]}}}},
+        \"defaultAuthorizationPolicy\": {\"allowedApplications\": [$ALLOWED]}}}},
     \"login\": {\"tokenStore\": {\"enabled\": false}}}}"
 echo "Sign-in required on $APP"
 echo "DONE 02. Next: bash 03_settings.sh"

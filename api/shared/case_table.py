@@ -50,6 +50,11 @@ def get_case(case_id: str):
         return None
 
 
+def recent_cases(limit: int = 20) -> list:
+    rows = sorted(table().query_entities("PartitionKey eq 'case'"), key=lambda r: r.get("created", ""), reverse=True)
+    return rows[:limit]
+
+
 def update_case(case_id: str, **fields):
     table().update_entity({"PartitionKey": "case", "RowKey": case_id, "updated": now(), **fields},
                           mode=UpdateMode.MERGE)

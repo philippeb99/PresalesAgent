@@ -10,13 +10,20 @@ bp = func.Blueprint()
 
 @bp.route(route="v1/cases/{case_id}/artifacts/{file_id}", methods=["GET"], auth_level=func.AuthLevel.FUNCTION)
 def download_artifact(req: func.HttpRequest) -> func.HttpResponse:
-    email = auth.caller_email(req.headers)
+    return handle(auth.caller_email(req.headers), req.route_params["case_id"], req.route_params["file_id"])
+
+
+def handle(email: str, case_id: str, file_id: str) -> func.HttpResponse:
     if not auth.is_allowed(email):
         return error(403, "Caller is not allowed", caller=email or None)
-    case = case_table.get_case(req.route_params["case_id"])
+    return send_file(case_id, file_id)
+
+
+def send_file(case_id: str, file_id: str) -> func.HttpResponse:
+    """The file itself; callers have already been authorized."""
+    case = case_table.get_case(case_id)
     if not case:
         return error(404, "Unknown case")
-    file_id = req.route_params["file_id"]
     c = client()
     owned = {f.id: f for f in c.beta.files.list(scope_id=case["session_id"], betas=[settings.BETA])}
     if file_id not in owned:

@@ -12,3 +12,6 @@ os.environ.setdefault("PRESALES_ALLOWED_USERS", "pb@scope.test,staff@scope.test"
 os.environ.setdefault("PRESALES_APPROVERS", "pb@scope.test")
 os.environ.setdefault("ANTHROPIC_API_KEY", "test-key")
 os.environ.setdefault("ANTHROPIC_WEBHOOK_SIGNING_KEY", "whsec_dGVzdC1zaWduaW5nLWtleS0xMjM0NTY3ODkw")
+for k, v in {"BASE_URL": "https://api.test", "TENANT_ID": "tenant", "API_CLIENT_ID": "api-id",
+             "CONNECTOR_CLIENT_ID": "conn-id", "LINK_KEY": "k" * 40}.items():
+    os.environ.setdefault("PRESALES_" + k, v)

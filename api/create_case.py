@@ -16,11 +16,14 @@ bp = func.Blueprint()
 
 @bp.route(route="v1/cases", methods=["POST"], auth_level=func.AuthLevel.FUNCTION)
 def create_case(req: func.HttpRequest) -> func.HttpResponse:
-    email = auth.caller_email(req.headers)
+    return handle(auth.caller_email(req.headers), body_json(req))
+
+
+def handle(email: str, body) -> func.HttpResponse:
+    """Used by the HTTP route and by the Claude connector (mcp_server.py)."""
     if not auth.is_allowed(email):
         return error(403, "Caller is not allowed to submit presales cases", caller=email or None)
 
-    body = body_json(req)
     if not body or not isinstance(body.get("brief"), dict):
         return error(400, "Body must be JSON with a 'brief' object")
     brief = body["brief"]

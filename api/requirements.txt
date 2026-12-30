@@ -2,3 +2,4 @@ azure-functions>=1.21
 azure-data-tables>=12.5
 anthropic[webhooks]>=0.70
 jsonschema>=4.22
+PyJWT[crypto]>=2.9

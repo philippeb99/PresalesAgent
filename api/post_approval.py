@@ -18,14 +18,15 @@ DECISIONS = {"approve", "approve_with_changes", "reject"}
 
 @bp.route(route="v1/cases/{case_id}/approvals/{gate}", methods=["POST"], auth_level=func.AuthLevel.FUNCTION)
 def post_approval(req: func.HttpRequest) -> func.HttpResponse:
-    email = auth.caller_email(req.headers)
+    return handle(auth.caller_email(req.headers), req.route_params["case_id"], req.route_params["gate"], body_json(req) or {})
+
+
+def handle(email: str, case_id: str, gate: str, body: dict) -> func.HttpResponse:
     if not auth.is_approver(email):
         return error(403, "Caller is not an approver", caller=email or None)
-    case = case_table.get_case(req.route_params["case_id"])
+    case = case_table.get_case(case_id)
     if not case:
         return error(404, "Unknown case")
-    gate = req.route_params["gate"]
-    body = body_json(req) or {}
     c = client()
 
     if gate.lower() == "tool":

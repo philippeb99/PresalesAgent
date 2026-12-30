@@ -9,10 +9,13 @@ bp = func.Blueprint()
 
 @bp.route(route="v1/cases/{case_id}/artifacts", methods=["GET"], auth_level=func.AuthLevel.FUNCTION)
 def list_artifacts(req: func.HttpRequest) -> func.HttpResponse:
-    email = auth.caller_email(req.headers)
+    return handle(auth.caller_email(req.headers), req.route_params["case_id"])
+
+
+def handle(email: str, case_id: str) -> func.HttpResponse:
     if not auth.is_allowed(email):
         return error(403, "Caller is not allowed", caller=email or None)
-    case = case_table.get_case(req.route_params["case_id"])
+    case = case_table.get_case(case_id)
     if not case:
         return error(404, "Unknown case")
     files = []

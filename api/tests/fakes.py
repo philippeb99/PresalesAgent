@@ -20,6 +20,9 @@ class FakeTable:
     def get_case(self, case_id):
         return self.cases.get(case_id)
 
+    def recent_cases(self, limit=20):
+        return list(self.cases.values())[:limit]
+
     def update_case(self, case_id, **f):
         self.cases[case_id].update(f)
 
