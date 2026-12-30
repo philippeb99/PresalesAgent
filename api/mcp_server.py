@@ -128,7 +128,7 @@ def mcp_server(req: func.HttpRequest) -> func.HttpResponse:
     if method == "initialize":
         asked = params.get("protocolVersion")
         result = {"protocolVersion": asked if asked in VERSIONS else VERSIONS[0], "capabilities": {"tools": {}},
-                  "serverInfo": {"name": "scope-presales", "title": "Scope Presales", "version": "0.2.0"},
+                  "serverInfo": {"name": "scope-presales", "title": "Scope Presales", "version": "0.2.1"},
                   "instructions": "Submit and follow Scope presales cases. The user decides every gate and tool approval."}
     elif method == "ping":
         result = {}

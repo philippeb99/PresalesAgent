@@ -6,6 +6,12 @@ def _tool(name, title, description, props=None, required=(), read_only=False, de
             "annotations": {"title": title, "readOnlyHint": read_only, "destructiveHint": destructive, "openWorldHint": False}}
 
 
+GATES = ("G1 Brief: the confirmed brief and plan. G2 Requirements: only when an answer is Partial, Roadmap or No. "
+         "G3 Solution design: the drafted design. G4 Pricing: the draft quote computed in Zoho. "
+         "G5 Video spend: the script, before rendering (only when video was requested). "
+         "G6a Validation: the working-language pack, when a second language follows. "
+         "G6b Final release: the final-language outputs after quality checks.")
+
 CASE = {"case_id": {"type": "string", "description": "Case ID, for example PSA-20261230-001"}}
 
 TOOLS = [
@@ -33,7 +39,7 @@ TOOLS = [
           {**CASE, "text": {"type": "string"}}, ("case_id", "text")),
     _tool("decide_gate", "Approve or reject a gate",
           "Record the user's decision on an approval gate. Call only after the user has seen what is being approved and has "
-          "explicitly given the decision in this chat. Never decide for them.",
+          "explicitly given the decision in this chat. Never decide for them. Gates: " + GATES,
           {**CASE, "gate": {"type": "string", "enum": ["G1", "G2", "G3", "G4", "G5", "G6a", "G6b"]},
            "decision": {"type": "string", "enum": ["approve", "approve_with_changes", "reject"]},
            "comment": {"type": "string", "description": "The user's changes or reason"}},
