@@ -25,6 +25,8 @@ def spend_cap_cents(requested):
     standard = settings.SESSION_BUDGET_CENTS()
     if requested is None:
         return standard
+    if isinstance(requested, str):  # some Claude sessions send numbers as text
+        requested = float(requested.strip())
     if isinstance(requested, bool) or not isinstance(requested, (int, float)) or not 0.01 <= requested <= 1_000_000:
         raise ValueError
     cents = int(round(requested * 100))
