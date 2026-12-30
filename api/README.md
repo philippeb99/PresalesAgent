@@ -37,33 +37,21 @@ SharePoint flow, Zoho button), per-partner credentials.
 | `PRESALES_CASE_TABLE` | `presalescases` |
 | `PRESALES_SESSION_BUDGET_USD_CENTS` | Optional spend ceiling per case, in cents (for example `5000` = USD 50.00) |
 
-## Deploy (Azure CLI, from WSL; replace the angle-bracket values)
+## Deploy (Azure Cloud Shell, Bash)
 
-```bash
-RG=<resource-group>; LOC=<region>; ST=<storageaccount>; APP=<function-app>; KV=<key-vault>
-az group create -n $RG -l $LOC
-az storage account create -n $ST -g $RG -l $LOC --sku Standard_LRS
-az functionapp create -n $APP -g $RG --storage-account $ST --consumption-plan-location $LOC \
-  --runtime python --runtime-version 3.11 --functions-version 4 --os-type Linux
-az keyvault create -n $KV -g $RG -l $LOC --enable-rbac-authorization true
-az functionapp identity assign -n $APP -g $RG
-# Grant the app's identity "Key Vault Secrets User" on $KV (portal: Key Vault > Access control)
-read -rs K && az keyvault secret set --vault-name $KV --name anthropic-api-key --value "$K" >/dev/null && unset K
-az functionapp config appsettings set -n $APP -g $RG --settings \
-  "ANTHROPIC_API_KEY=@Microsoft.KeyVault(VaultName=$KV;SecretName=anthropic-api-key)" \
-  PRESALES_AGENT_ID=agent_01MdoRgjdzG7hRWtgGUUnAaR PRESALES_ENVIRONMENT_ID=env_01NvDtvtsWEeqURwwrrtcUaF \
-  PRESALES_VAULT_ID=vlt_011Ci7LCWdntwkqnfRqVPBVA PRESALES_LEARNINGS_STORE_ID=memstore_013UyU23bvKHh6j5SBQpChu4 \
-  PRESALES_ALLOWED_USERS=<emails> PRESALES_APPROVERS=<emails> PRESALES_CASE_TABLE=presalescases
-cd <repo> && scripts/sync_api_schema.sh && cd api && func azure functionapp publish $APP
-```
+Scripts in `azure/`, run in order; values in `azure/config.env` (no secrets). All are safe to rerun.
 
-Then:
-1. Sign-in: Function App > Authentication > add Microsoft (Entra ID), your tenant only, unauthenticated requests return 401.
-   Exclude `/internal/anthropic-webhook` from sign-in (auth settings v2 `globalValidation.excludedPaths`).
-2. Webhook: register `https://<function-app>.azurewebsites.net/internal/anthropic-webhook` in the Claude Console
-   (workspace `presales-agent`), events `session.status_idled`, `session.status_run_started`, `session.status_terminated`,
-   `session.budget_reached`, `vault_credential.refresh_failed`; store the `whsec_` secret as `anthropic-webhook-signing-key`
-   and add the `ANTHROPIC_WEBHOOK_SIGNING_KEY` Key Vault reference.
-3. Smoke test: `GET /v1/cases/NOPE?code=<function key>` with a signed-in token returns 404 "Unknown case".
+| Script | What it does |
+| --- | --- |
+| `01_provision.sh` | Resource group, storage, Function App (Flex Consumption), Key Vault, roles |
+| `02_signin.sh` | Entra app registration and sign-in (webhook path excluded) |
+| `03_settings.sh` | Claude API key into Key Vault (hidden prompt), app settings |
+| `04_deploy.sh` | Packages and deploys `api/`; refuses if sign-in is off |
+| `05_check.sh` | Checks the deployment; starts no case |
+| `06_webhook_secret.sh` | Stores the webhook signing secret after the Console registration |
+
+Webhook: register `https://<address from 05>/internal/anthropic-webhook` in the Claude Console (workspace `presales-agent`),
+events `session.status_idled`, `session.status_run_started`, `session.status_terminated`, `session.budget_reached`,
+`vault_credential.refresh_failed`; then run `06_webhook_secret.sh`.
 
 Note: routes have no `/api` prefix (`host.json` sets `routePrefix` to empty).

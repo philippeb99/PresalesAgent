@@ -4,6 +4,7 @@ Anonymous at the Functions level; every call must carry a valid Standard Webhook
 (ANTHROPIC_WEBHOOK_SIGNING_KEY). Events are de-duplicated on their id. Always answer 2xx once verified.
 """
 import logging
+import os
 import azure.functions as func
 import standardwebhooks
 from shared import case_table
@@ -16,6 +17,8 @@ STATUS = {"session.status_idled": "idle", "session.status_run_started": "running
 
 @bp.route(route="internal/anthropic-webhook", methods=["POST"], auth_level=func.AuthLevel.ANONYMOUS)
 def anthropic_webhook(req: func.HttpRequest) -> func.HttpResponse:
+    if not os.environ.get("ANTHROPIC_WEBHOOK_SIGNING_KEY"):
+        return func.HttpResponse("webhook signing key not configured", status_code=503)
     try:
         event = client().beta.webhooks.unwrap(req.get_body().decode("utf-8"), headers=dict(req.headers))
     except standardwebhooks.WebhookVerificationError:
